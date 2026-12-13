@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chief, your office assistant</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="avatar" aria-hidden="true">C</span>
+    <div>
+      <h1>Chief, your office assistant</h1>
+      <p class="subtitle">Helping the procurement team</p>
+    </div>
+  </div>
+  <div class="pickers">
+    <span class="preview">Preview mode: nothing is sent</span>
+    <label id="size-label" hidden>Company <select id="size"></select></label>
+    <label>Request <select id="question"></select></label>
+    <button id="print" type="button">Print</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel" id="chat">
+    <details class="today" id="today">
+      <summary id="today-summary">Your renewals today</summary>
+      <ul id="today-list"></ul>
+    </details>
+
+    <div class="bubble user"><span class="who" id="who"></span><p id="question-text"></p></div>
+
+    <div class="chips" id="chips" role="group" aria-label="Quick questions">
+      <button type="button" data-tab="booked">Are the buses booked?</button>
+      <button type="button" data-tab="price">Is the price approved?</button>
+      <button type="button" data-tab="do">What do I need to do?</button>
+    </div>
+
+    <div class="bubble chief" id="answer">
+      <span class="who">Chief</span>
+      <p class="renewal" id="renewal"></p>
+      <div class="badge" id="badge"></div>
+      <p class="badge-note" id="badge-note"></p>
+      <div class="ai-bar">
+        <label><input type="checkbox" id="ai-toggle"> AI answer</label>
+        <span id="ai-status" role="status">Tick to get the answer in the AI’s words.</span>
+      </div>
+      <div id="ai-answer" hidden>
+        <span class="ai-tag">AI-worded, checked against the facts</span>
+        <p id="ai-text"></p>
+      </div>
+      <button type="button" class="link" id="ai-show" hidden>Show what was sent to the AI</button>
+      <pre id="ai-facts" hidden></pre>
+      <dl id="rows"></dl>
+      <div class="warnings" id="warnings" hidden></div>
+      <button id="show-draft" type="button" class="primary">Show supplier draft</button>
+      <div class="draft" id="draft" hidden></div>
+    </div>
+
+    <div class="bubble chief" id="blocked" hidden>
+      <span class="who">Chief</span>
+      <p id="blocked-text"></p>
+    </div>
+  </section>
+
+  <details class="panel" id="proof">
+    <summary>Show proof</summary>
+    <div class="settings">
+      <button id="replay" type="button">Replay event twice</button>
+    </div>
+    <div class="result" id="replay-result" hidden></div>
+    <div id="news" class="news" hidden></div>
+    <div id="cards"></div>
+    <p class="request-id" id="request-id"></p>
+  </details>
+</main>
+
+<footer>
+  <span class="slider-title">Time on 14 December</span>
+  <div class="slider">
+    <input type="range" id="time" min="0" value="0" step="1" aria-label="Time of day">
+    <div id="ticks"></div>
+  </div>
+  <span class="legend"><mark>Highlighted</mark> = changed</span>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
